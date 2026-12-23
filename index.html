@@ -196,9 +196,9 @@ input{width:100%;border:2px solid var(--rosa);border-radius:12px;padding:8px 10p
 <header id="header">
   <div class="header-inner">
     <h1 class="logo-wrap">
-      <span id="logo" class="logo-box" title="Logo redondo: logo.png / .svg / .jpg / .webp">
+      <span id="logo" class="logo-box" title="Logo redondo: catalogo/logo.png / .svg / .jpg / .webp">
         <span>Frappu</span>
-        <span class="archivo">logo.png / .jpg</span>
+        <span class="archivo">catalogo/logo.png</span>
       </span>
     </h1>
   </div>
@@ -238,11 +238,13 @@ const WHATSAPP = "5493735536700";
 const COSTO_ENVIO = 1500;
 
 /* ---------- LOGO Y FOTOS DE PRODUCTOS ----------
-   Guardá tus imágenes en la misma carpeta (o cambiá CARPETA_IMG a "img/"):
-   - Logo redondo del encabezado: logo.png (también acepta .svg, .jpg, .jpeg o .webp)
-   - Productos (16:9): usando el nombre indicado en `img` de cada producto (.png, .jpg, .jpeg o .webp).
+   Guardá el logo y las fotos dentro de la carpeta "catalogo/":
+   - Logo redondo del encabezado: catalogo/logo.png (también acepta .svg, .jpg, .jpeg o .webp)
+   - Productos (16:9): catalogo/<nombre> (.png, .jpg, .jpeg o .webp).
+   TIP VELOCIDAD: si pasás todas tus fotos a un solo formato (ej: .webp o .jpg),
+   dejá solo ese formato en EXTENSIONES (ej: const EXTENSIONES = ["webp"];) para evitar intentos extra.
 ------------------------------------------------- */
-const CARPETA_IMG = "";
+const CARPETA_IMG = "catalogo/";
 const EXTENSIONES = ["png", "jpg", "jpeg", "webp"];
 const LOGO_NOMBRE = "logo";
 const LOGO_EXT = ["png", "svg", "jpg", "jpeg", "webp"];
@@ -393,30 +395,51 @@ function unirLista(arr){
   return arr.slice(0, -1).join(", ") + " y " + arr[arr.length - 1];
 }
 
-function imagenProducto(p){
+const observadorImg = "IntersectionObserver" in window
+  ? new IntersectionObserver((entradas, obs) => {
+      for (const e of entradas) {
+        if (!e.isIntersecting) continue;
+        obs.unobserve(e.target);
+        e.target._cargar && e.target._cargar();
+      }
+    }, {rootMargin: "350px 0px"})
+  : null;
+
+function imagenProducto(p, prioridad){
   const caja = el("div", {
     className: "prod-img",
     title: `Foto 16:9: ${CARPETA_IMG}${p.img}.png / .jpg / .webp`
   });
   const prov = el("div", {className: "prod-placeholder"},
     el("span", {className: "ico", textContent: p.ico || "🍽️"}),
-    el("span", {className: "archivo", textContent: `${p.img}.png / .jpg (16:9)`})
+    el("span", {className: "archivo", textContent: `${CARPETA_IMG}${p.img}.png / .jpg`})
   );
   caja.append(prov);
 
-  const img = new Image();
-  img.alt = p.nombre;
-  let i = 0;
-  img.onload = () => {
-    caja.classList.add("con-foto");
-    caja.replaceChildren(img);
+  const iniciar = () => {
+    const img = new Image();
+    img.alt = p.nombre;
+    img.decoding = "async";
+    if (prioridad) img.fetchPriority = "high";
+    let i = 0;
+    img.onload = () => {
+      caja.classList.add("con-foto");
+      caja.replaceChildren(img);
+    };
+    img.onerror = () => {
+      if (++i < EXTENSIONES.length) {
+        img.src = `${CARPETA_IMG}${p.img}.${EXTENSIONES[i]}`;
+      }
+    };
+    img.src = `${CARPETA_IMG}${p.img}.${EXTENSIONES[0]}`;
   };
-  img.onerror = () => {
-    if (++i < EXTENSIONES.length) {
-      img.src = `${CARPETA_IMG}${p.img}.${EXTENSIONES[i]}`;
-    }
-  };
-  img.src = `${CARPETA_IMG}${p.img}.${EXTENSIONES[0]}`;
+
+  if (prioridad || !observadorImg) {
+    iniciar();
+  } else {
+    caja._cargar = iniciar;
+    observadorImg.observe(caja);
+  }
   return caja;
 }
 
@@ -427,7 +450,7 @@ function tarjeta(p, catTitulo, numFicha){
 
   const totalBloques = grupos.length + (p.tam ? 1 : 0);
   const card = el("article", {className: "card" + (totalBloques >= 2 ? " multigrupo" : "")});
-  const media = el("div", {className:"card-media"}, imagenProducto(p));
+  const media = el("div", {className:"card-media"}, imagenProducto(p, numFicha <= 3));
   const body = el("div", {className:"card-body"});
   const precio = el("p", {className:"precio"});
   const aviso = el("p", {className:"aviso"});
@@ -697,6 +720,8 @@ function cargarLogo(){
   const caja = $("logo");
   const img = new Image();
   img.alt = "Frappu";
+  img.decoding = "async";
+  img.fetchPriority = "high";
   let i = 0;
   img.onload = () => {
     caja.classList.add("con-foto");
