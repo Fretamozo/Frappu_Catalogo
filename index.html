@@ -22,9 +22,143 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Pompiere',cursive;background:var(--rosa-suave);color:var(--texto);font-size:21px;line-height:1.25;letter-spacing:.3px;-webkit-text-stroke:.25px currentColor}
+body.bloqueo-carga{overflow:hidden}
 button,input{font:inherit;color:inherit;letter-spacing:inherit}
 button{cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--texto);outline-offset:2px}
+
+/* ---------- PANTALLA DE CARGA: PASTEL DE 8 PORCIONES ---------- */
+.pagina{
+  transition:filter .55s ease, transform .55s ease;
+}
+.pagina.cargando{
+  filter:blur(10px);
+  transform:scale(1.015);
+  pointer-events:none;
+  user-select:none;
+}
+.loader{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  padding:24px;
+  text-align:center;
+  background:rgba(253,238,243,.84);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  transition:opacity .55s ease, backdrop-filter .55s ease, -webkit-backdrop-filter .55s ease;
+}
+.loader.saliendo{
+  opacity:0;
+  backdrop-filter:blur(0);
+  -webkit-backdrop-filter:blur(0);
+  pointer-events:none;
+}
+.loader.oculto{display:none}
+.torta-wrap{
+  width:min(240px, 66vw);
+  height:min(240px, 66vw);
+  filter:drop-shadow(0 14px 24px rgba(122,46,79,.16));
+}
+.torta-wrap svg{width:100%;height:100%;overflow:visible;display:block}
+.porcion{
+  transform-origin:120px 120px;
+  transition:transform .46s cubic-bezier(.4,0,.2,1), opacity .38s ease;
+}
+.porcion.comida{
+  transform:translate(12px,-28px) scale(.78);
+  opacity:0;
+}
+.loader-titulo{font-size:34px;line-height:1.05}
+.loader-sub{font-size:21px;opacity:.9}
+.loader-saltar{
+  margin-top:4px;
+  background:var(--blanco);
+  border:2px solid var(--rosa-fuerte);
+  border-radius:30px;
+  padding:6px 18px;
+  font-size:20px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .3s ease, background .15s;
+}
+.loader-saltar.visible{opacity:1;pointer-events:auto}
+.loader-saltar:hover{background:var(--rosa)}
+
+/* ---------- BARRA SUPERIOR: CUENTA REGRESIVA AÑO NUEVO ---------- */
+.barra-cierre{
+  position:relative;
+  z-index:9;
+  background:var(--texto);
+  color:var(--blanco);
+  padding:10px 16px;
+  border-bottom:2px solid var(--rosa-fuerte);
+}
+.barra-cierre.cerrado{
+  background:#5c203b;
+}
+.cierre-inner{
+  max-width:1280px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px 18px;
+  flex-wrap:wrap;
+  text-align:center;
+}
+.cierre-texto{font-size:22px;line-height:1.15}
+.cierre-nota{
+  font-family:system-ui,sans-serif;
+  font-size:12px;
+  -webkit-text-stroke:0;
+  letter-spacing:0;
+  opacity:.88;
+  display:block;
+  margin-top:2px;
+}
+.reloj{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.reloj-caja{
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(249,207,221,.5);
+  border-radius:10px;
+  padding:3px 9px;
+  min-width:52px;
+  line-height:1;
+}
+.reloj-num{display:block;font-size:25px}
+.reloj-uni{
+  display:block;
+  font-family:system-ui,sans-serif;
+  font-size:10px;
+  -webkit-text-stroke:0;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+  opacity:.85;
+  margin-top:2px;
+}
+.btn-stock{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  text-decoration:none;
+  background:var(--rosa);
+  color:#3f1228;
+  border-radius:30px;
+  padding:6px 16px;
+  font-size:21px;
+  transition:transform .15s, background .15s;
+}
+.btn-stock:hover{background:var(--blanco);transform:translateY(-1px)}
 
 /* Encabezado limpio con logo redondo a la izquierda atravesado al medio por la barra blanca */
 header{
@@ -53,12 +187,79 @@ nav.fija .nav-inner{padding-left:16px}
 .nav-inner a:first-child{margin-left:auto}
 .nav-inner a:last-child{margin-right:auto}
 .nav-inner a:hover{background:var(--rosa);transform:translateY(-1px)}
+.nav-inner a.link-guia{background:var(--blanco);border:2px dashed var(--rosa-fuerte);padding:3px 14px}
 
 /* Estructura principal aprovechando bien el ancho */
 .layout{max-width:1280px;margin:0 auto;padding:calc((var(--logo-size) - var(--nav-h)) / 2 + 12px) 16px 110px;display:grid;gap:22px}
 section{scroll-margin-top:68px;margin-bottom:24px}
 h2{font-size:38px;font-weight:400;margin:4px 0 2px;line-height:1.05}
 .sub{margin-bottom:10px;opacity:.9}
+
+/* ---------- GUÍA RÁPIDA PARA USAR EL CATÁLOGO ---------- */
+.guia{
+  scroll-margin-top:72px;
+  background:var(--papel);
+  border:2px solid var(--rosa-fuerte);
+  border-radius:20px;
+  padding:14px 18px;
+  margin-bottom:22px;
+  box-shadow:0 6px 16px rgba(122,46,79,.07);
+}
+.guia-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.guia-titulo{font-size:28px;line-height:1.1}
+.guia-toggle{
+  background:var(--rosa-suave);
+  border:2px solid var(--rosa);
+  border-radius:30px;
+  padding:4px 14px;
+  font-size:19px;
+}
+.guia-toggle:hover{background:var(--rosa)}
+.guia-pasos{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-top:12px;
+  padding-top:12px;
+  border-top:2px dashed var(--rosa);
+}
+.guia.plegada .guia-pasos{display:none}
+.paso{
+  background:var(--rosa-suave);
+  border:1px solid var(--rosa);
+  border-radius:14px;
+  padding:10px 12px;
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+}
+.paso-num{
+  flex:0 0 30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--texto);
+  color:var(--blanco);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:21px;
+  line-height:1;
+}
+.paso strong{display:block;font-size:23px;font-weight:400;line-height:1.1;margin-bottom:2px}
+.paso p{
+  font-family:system-ui,sans-serif;
+  font-size:13.5px;
+  -webkit-text-stroke:0;
+  letter-spacing:0;
+  line-height:1.35;
+  opacity:.92;
+}
 
 /* Fichas horizontales estilo rotafolio de recetas con renglones suaves */
 .grid{display:flex;flex-direction:column;gap:18px}
@@ -80,7 +281,6 @@ h2{font-size:38px;font-weight:400;margin:4px 0 2px;line-height:1.05}
   align-items:start;
   box-shadow:0 4px 0 -1px var(--blanco),0 4px 0 1px var(--rosa),0 8px 18px rgba(122,46,79,.07);
 }
-/* En tarjetas con 2+ grupos de opciones, el botón pasa debajo de la foto 16:9 para eliminar el hueco blanco */
 .card.multigrupo{
   grid-template-areas:
     "media body"
@@ -127,16 +327,28 @@ h2{font-size:38px;font-weight:400;margin:4px 0 2px;line-height:1.05}
 .card.multigrupo .aviso{text-align:center}
 .card.falta{border-color:var(--texto);animation:mover .35s}
 @keyframes mover{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-@media (prefers-reduced-motion:reduce){.card.falta{animation:none}html{scroll-behavior:auto}}
+@keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 
-.agregar,.enviar{background:var(--rosa-fuerte);color:#3f1228;border:0;border-radius:30px;padding:9px 22px;font-size:24px}
-.agregar{width:auto;min-width:190px}
+.agregar,.enviar{background:var(--rosa-fuerte);color:#3f1228;border:0;border-radius:30px;padding:9px 22px;font-size:23px;line-height:1.1;transition:background .15s, color .15s, transform .15s}
+.agregar{width:auto;min-width:205px}
 .card.multigrupo .agregar{width:100%}
 .enviar{width:100%;padding:11px;margin-top:14px}
-.agregar.bloqueado{background:var(--rosa);color:var(--texto)}
+.agregar.bloqueado{background:var(--rosa-suave);color:var(--texto);border:2px dashed var(--rosa-fuerte);padding:7px 18px;font-size:20px}
 
 /* Panel de pedido */
 aside{background:var(--blanco);border:2px solid var(--rosa);border-radius:22px;padding:18px}
+.aviso-stock-panel{
+  background:var(--rosa-suave);
+  border:2px dashed var(--rosa-fuerte);
+  border-radius:14px;
+  padding:8px 11px;
+  margin:8px 0 10px;
+  font-family:system-ui,sans-serif;
+  font-size:12.5px;
+  -webkit-text-stroke:0;
+  letter-spacing:0;
+  line-height:1.35;
+}
 .item{display:grid;grid-template-columns:1fr auto;gap:4px 10px;border-bottom:1px solid var(--rosa);padding:10px 0}
 .cant{display:flex;align-items:center;gap:10px}
 .cant button{width:34px;height:34px;border-radius:50%;border:2px solid var(--rosa);background:var(--blanco)}
@@ -151,8 +363,15 @@ aside .op{min-width:0;padding:7px 8px;line-height:1.15}
 .ayuda{font-family:system-ui,sans-serif;font-size:12px;-webkit-text-stroke:0;opacity:.78;margin-top:5px;line-height:1.3}
 input{width:100%;border:2px solid var(--rosa);border-radius:12px;padding:8px 10px;background:var(--blanco);font-family:system-ui,sans-serif;font-size:16px;-webkit-text-stroke:0}
 #error{margin-top:8px;text-align:center;min-height:1.25em}
-.barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:12;background:var(--texto);color:var(--blanco);border:0;border-radius:30px;padding:14px 20px;display:flex;justify-content:space-between;font-size:25px}
+.barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:12;background:var(--texto);color:var(--blanco);border:0;border-radius:30px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;font-size:25px;box-shadow:0 8px 20px rgba(122,46,79,.28)}
+.barra.pulso{animation:pulso .45s ease 2}
 .cerrar{display:block;margin-left:auto;background:none;border:0;text-decoration:underline}
+
+@media (prefers-reduced-motion:reduce){
+  .card.falta,.barra.pulso{animation:none}
+  .pagina,.loader,.porcion{transition:none}
+  html{scroll-behavior:auto}
+}
 
 @media (max-width:1120px){
   .grupos-par{grid-template-columns:1fr}
@@ -162,6 +381,9 @@ input{width:100%;border:2px solid var(--rosa);border-radius:12px;padding:8px 10p
   :root{--logo-size:144px;--header-h:62px;--nav-h:52px}
   .logo-wrap{left:12px}
   .nav-inner{padding-left:calc(var(--logo-size) + 26px)}
+  .guia-pasos{grid-template-columns:1fr}
+  .reloj-caja{min-width:46px;padding:3px 7px}
+  .reloj-num{font-size:22px}
   .card, .card.multigrupo{
     grid-template-columns:1fr;
     grid-template-rows:auto;
@@ -194,55 +416,135 @@ input{width:100%;border:2px solid var(--rosa);border-radius:12px;padding:8px 10p
 }
 </style>
 </head>
-<body>
-<header id="header">
-  <div class="header-inner">
-    <h1 class="logo-wrap">
-      <span id="logo" class="logo-box" title="Logo redondo: catalogo/logo.png / .svg / .jpg / .webp">
-        <span>Frappu</span>
-        <span class="archivo">catalogo/logo.png</span>
-      </span>
-    </h1>
+<body class="bloqueo-carga">
+
+<!-- Pantalla de carga: pastel rosa con crema blanca y fresas en 8 porciones -->
+<div class="loader" id="loader" role="status" aria-live="polite" aria-label="Cargando catálogo de Frappu">
+  <div class="torta-wrap">
+    <svg id="torta-svg" viewBox="0 0 240 240" aria-hidden="true">
+      <circle cx="120" cy="120" r="108" fill="#ffffff" stroke="#f9cfdd" stroke-width="4"/>
+      <circle cx="120" cy="120" r="100" fill="none" stroke="#e88aab" stroke-width="1.8" stroke-dasharray="5 5" opacity=".75"/>
+      <circle cx="120" cy="120" r="92" fill="#fdeef3"/>
+      <text x="120" y="128" text-anchor="middle" fill="#e88aab" font-size="30" opacity=".65">Frappu</text>
+      <g id="torta-porciones"></g>
+    </svg>
   </div>
-</header>
-<nav id="nav" aria-label="Categorías">
-  <div class="nav-inner" id="nav-inner"></div>
-</nav>
-<div class="layout">
-  <main id="catalogo"></main>
-  <aside id="pedido" aria-label="Tu pedido">
-    <button class="cerrar" id="cerrar" type="button">Seguir eligiendo</button>
-    <h2>Tu pedido</h2>
-    <div id="items"></div>
-    <div id="fila-envio" class="fila-envio oculto"><span>Envío a domicilio</span><span id="envio-monto">$1.500</span></div>
-    <div class="total"><span>Total</span><span id="total">$0</span></div>
-    <div class="sena"><span>Seña (50%)</span><span id="sena">$0</span></div>
-    <form id="form" novalidate>
-      <label>Nombre y Apellido<input id="nombre" autocomplete="name" placeholder="Ej: María López"></label>
-      <p class="entrega-titulo">¿Cómo recibís tu pedido?</p>
-      <div class="opciones" role="group" aria-label="Modalidad de entrega">
-        <button type="button" class="op" id="btn-retiro" aria-pressed="false">Retiro<small>Sin costo</small></button>
-        <button type="button" class="op" id="btn-envio" aria-pressed="false">Envío a domicilio<small>+$1.500</small></button>
-      </div>
-      <div id="bloque-dir" class="oculto">
-        <label>Dirección (opcional)<input id="direccion" autocomplete="street-address" placeholder="Calle y número, o la pasás después"></label>
-        <p class="ayuda">Si no vas a estar en tu casa, dejalo vacío y nos mandás la ubicación por WhatsApp al momento.</p>
-      </div>
-      <button class="enviar" type="submit">Enviar pedido por WhatsApp</button>
-      <p id="error" role="alert"></p>
-    </form>
-  </aside>
+  <p class="loader-titulo">Preparando el catálogo…</p>
+  <p class="loader-sub" id="loader-estado">Cargando fotos (0%)</p>
+  <button type="button" class="loader-saltar" id="loader-saltar">Entrar ya al catálogo →</button>
 </div>
+
+<div class="pagina cargando" id="pagina">
+  <!-- Barra superior: cuenta regresiva de Año Nuevo -->
+  <div class="barra-cierre" id="barra-cierre" role="region" aria-label="Cierre de pedidos de Año Nuevo">
+    <div class="cierre-inner" id="cierre-activo">
+      <div class="cierre-texto">
+        🥂 Pedidos de Año Nuevo abiertos hasta el <strong>31/12 a las 08:00 hs</strong>
+        <span class="cierre-nota">Pasado ese horario, se ofrecerá únicamente lo disponible en stock.</span>
+      </div>
+      <div class="reloj" aria-label="Tiempo restante para pedir">
+        <div class="reloj-caja"><span class="reloj-num" id="cd-d">00</span><span class="reloj-uni">Días</span></div>
+        <div class="reloj-caja"><span class="reloj-num" id="cd-h">00</span><span class="reloj-uni">Hs</span></div>
+        <div class="reloj-caja"><span class="reloj-num" id="cd-m">00</span><span class="reloj-uni">Min</span></div>
+        <div class="reloj-caja"><span class="reloj-num" id="cd-s">00</span><span class="reloj-uni">Seg</span></div>
+      </div>
+    </div>
+    <div class="cierre-inner oculto" id="cierre-vencido">
+      <div class="cierre-texto">
+        ✨ Cerraron los pedidos por encargo de Año Nuevo
+        <span class="cierre-nota">Ahora trabajamos únicamente con los productos disponibles en stock.</span>
+      </div>
+      <a class="btn-stock" id="btn-stock" target="_blank" rel="noopener">Consultar stock por WhatsApp →</a>
+    </div>
+  </div>
+
+  <header id="header">
+    <div class="header-inner">
+      <h1 class="logo-wrap">
+        <span id="logo" class="logo-box" title="Logo redondo: catalogo/logo.png / .svg / .jpg / .webp">
+          <span>Frappu</span>
+          <span class="archivo">catalogo/logo.png</span>
+        </span>
+      </h1>
+    </div>
+  </header>
+
+  <nav id="nav" aria-label="Categorías">
+    <div class="nav-inner" id="nav-inner"></div>
+  </nav>
+
+  <div class="layout">
+    <main id="catalogo">
+      <div class="guia" id="guia" aria-label="Cómo usar el catálogo">
+        <div class="guia-head">
+          <p class="guia-titulo">✨ ¿Cómo hacer tu pedido en 3 pasos?</p>
+          <button type="button" class="guia-toggle" id="guia-toggle" aria-expanded="true">Ocultar guía</button>
+        </div>
+        <div class="guia-pasos">
+          <div class="paso">
+            <span class="paso-num">1</span>
+            <div>
+              <strong>Elegí sabor y tamaño</strong>
+              <p>En cada producto, tocá primero las opciones que quieras (se pintan de bordo al elegirlas).</p>
+            </div>
+          </div>
+          <div class="paso">
+            <span class="paso-num">2</span>
+            <div>
+              <strong>Tocá "Agregar al pedido"</strong>
+              <p>Podés sumar todos los productos que quieras. Si repetís uno con otro sabor, se agregan aparte.</p>
+            </div>
+          </div>
+          <div class="paso">
+            <span class="paso-num">3</span>
+            <div>
+              <strong>Mandalo por WhatsApp</strong>
+              <p>Tocá <b>"Ver pedido"</b> abajo (o en el panel derecho), poné tu nombre, retiro o envío y listo. Se reserva con 50% de seña.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <aside id="pedido" aria-label="Tu pedido">
+      <button class="cerrar" id="cerrar" type="button">Seguir eligiendo</button>
+      <h2>Tu pedido</h2>
+      <p id="aviso-stock-panel" class="aviso-stock-panel oculto">
+        Los pedidos por encargo para Año Nuevo ya cerraron. Podés enviarnos igual tu selección por WhatsApp para confirmar qué tenemos en stock.
+      </p>
+      <div id="items"></div>
+      <div id="fila-envio" class="fila-envio oculto"><span>Envío a domicilio</span><span id="envio-monto">$1.500</span></div>
+      <div class="total"><span>Total</span><span id="total">$0</span></div>
+      <div class="sena"><span>Seña (50%)</span><span id="sena">$0</span></div>
+      <form id="form" novalidate>
+        <label>Nombre y Apellido<input id="nombre" autocomplete="name" placeholder="Ej: María López"></label>
+        <p class="entrega-titulo">¿Cómo recibís tu pedido?</p>
+        <div class="opciones" role="group" aria-label="Modalidad de entrega">
+          <button type="button" class="op" id="btn-retiro" aria-pressed="false">Retiro<small>Sin costo</small></button>
+          <button type="button" class="op" id="btn-envio" aria-pressed="false">Envío a domicilio<small>+$1.500</small></button>
+        </div>
+        <div id="bloque-dir" class="oculto">
+          <label>Dirección (opcional)<input id="direccion" autocomplete="street-address" placeholder="Calle y número, o la pasás después"></label>
+          <p class="ayuda">Si no vas a estar en tu casa, dejalo vacío y nos mandás la ubicación por WhatsApp al momento.</p>
+        </div>
+        <button class="enviar" id="btn-enviar" type="submit">Enviar pedido por WhatsApp</button>
+        <p id="error" role="alert"></p>
+      </form>
+    </aside>
+  </div>
+</div>
+
 <button class="barra" id="barra" type="button"><span id="barra-cant">Ver pedido (0)</span><span id="barra-total">$0</span></button>
 
 <script>
 const WHATSAPP = "5493735536700";
 const COSTO_ENVIO = 1500;
+const CIERRE_ANIO_NUEVO = new Date("2026-12-31T08:00:00-03:00").getTime();
 
 /* ---------- LOGO Y FOTOS DE PRODUCTOS ----------
    Guardá el logo y las fotos dentro de la carpeta "catalogo/":
-   - Logo redondo del encabezado: catalogo/logo.png (también acepta .svg, .jpg, .jpeg o .webp)
-   - Productos (16:9): catalogo/<nombre> (.png, .jpg, .jpeg o .webp).
+- Logo redondo del encabezado: catalogo/logo.png (también acepta .svg, .jpg, .jpeg o .webp)
+- Productos (16:9): catalogo/<nombre> (.png, .jpg, .jpeg o .webp).
    TIP VELOCIDAD: si pasás todas tus fotos a un solo formato (ej: .webp o .jpg),
    dejá solo ese formato en EXTENSIONES (ej: const EXTENSIONES = ["webp"];) para evitar intentos extra.
 ------------------------------------------------- */
@@ -376,7 +678,158 @@ const CATALOGO = [
 const $ = id => document.getElementById(id);
 const pesos = n => "$" + n.toLocaleString("de-DE");
 const carrito = new Map();
+let pedidosCerrados = false;
+let pulsoHecho = false;
 
+/* ---------- DIBUJO Y CONTROL DEL PASTEL DE CARGA (8 PORCIONES) ---------- */
+const TOTAL_PORCIONES = 8;
+const TOTAL_IMAGENES = 1 + CATALOGO.reduce((sum, cat) => sum + cat.productos.length, 0);
+let imgTerminadas = 0;
+let porcionesComidas = 0;
+let objetivoPorciones = 0;
+let loaderCerrado = false;
+
+(function dibujarTorta(){
+  const cont = $("torta-porciones");
+  const conFresa = new Set([0, 2, 4, 6]);
+  let html = "";
+  for (let i = 0; i < TOTAL_PORCIONES; i++) {
+    const rot = i * 45;
+    const deco = conFresa.has(i)
+      ? `<g transform="translate(139.5,73.5) rotate(22)">
+           <ellipse cx="0" cy="4" rx="8.5" ry="6" fill="rgba(122,46,79,.12)"/>
+           <path d="M 0 -10 C 7 -10 10 -3.5 8 3 C 6 9 2.2 12.5 0 13.5 C -2.2 12.5 -6 9 -8 3 C -10 -3.5 -7 -10 0 -10 Z" fill="#e84363" stroke="#b52341" stroke-width="1.2"/>
+           <circle cx="-3.2" cy="-2" r=".95" fill="#ffe6ee"/>
+           <circle cx="3.1" cy="-2.5" r=".95" fill="#ffe6ee"/>
+           <circle cx="0" cy="2.2" r=".95" fill="#ffe6ee"/>
+           <circle cx="-2.6" cy="6.2" r=".9" fill="#ffe6ee"/>
+           <circle cx="2.7" cy="6.2" r=".9" fill="#ffe6ee"/>
+           <path d="M -7 -9.2 Q -3 -6.5 0 -10.5 Q 3 -6.5 7 -9.2 Q 3 -11.5 0 -14 Q -3 -11.5 -7 -9.2 Z" fill="#58b368" stroke="#357540" stroke-width=".9"/>
+         </g>`
+      : `<g transform="translate(139.5,73.5)">
+           <circle cx="0" cy="0" r="8.2" fill="#ffffff" stroke="#f9cfdd" stroke-width="1.4"/>
+           <path d="M -3.5 1 C -3.5 -3.5 3.5 -3.5 3.5 0.5 C 3.5 3.5 -1 3.5 -1 0.5" fill="none" stroke="#e88aab" stroke-width="1.2" stroke-linecap="round"/>
+           <circle cx="0" cy="-1.2" r="2.1" fill="#e84363"/>
+         </g>`;
+
+    html += `
+      <g transform="rotate(${rot} 120 120)">
+        <g class="porcion" id="porcion-${i}">
+          <!-- Base de pastel rosa -->
+          <path d="M 120 120 L 120 28 A 92 92 0 0 1 185.05 54.95 Z" fill="#f5a7c3" stroke="#e88aab" stroke-width="1.6" stroke-linejoin="round"/>
+          <!-- Capa superior de crema blanca -->
+          <path d="M 120 120 L 120 37 A 83 83 0 0 1 178.69 61.31 Z" fill="#fffdfd" stroke="#f9cfdd" stroke-width="1.1" stroke-linejoin="round"/>
+          <!-- Copitos de crema en el borde -->
+          <circle cx="130" cy="48.8" r="8.2" fill="#ffffff" stroke="#f9cfdd" stroke-width="1.4"/>
+          <circle cx="147.6" cy="53.6" r="9.2" fill="#ffffff" stroke="#f9cfdd" stroke-width="1.4"/>
+          <circle cx="163.3" cy="62.6" r="8.2" fill="#ffffff" stroke="#f9cfdd" stroke-width="1.4"/>
+          <!-- Fresa o copito central -->
+          ${deco}
+          <!-- Línea sutil de corte -->
+          <line x1="120" y1="120" x2="120" y2="28" stroke="#ffffff" stroke-width="1.6" opacity=".85"/>
+        </g>
+      </g>`;
+  }
+  cont.innerHTML = html;
+})();
+
+function cerrarLoader(){
+  if (loaderCerrado) return;
+  loaderCerrado = true;
+  clearInterval(timerPorciones);
+  clearTimeout(timerSaltar);
+  clearTimeout(timerLimite);
+  for (let i = 0; i < TOTAL_PORCIONES; i++) {
+    const p = $("porcion-" + i);
+    if (p) p.classList.add("comida");
+  }
+  $("loader-estado").textContent = "¡Listo! Ya podés elegir";
+  $("pagina").classList.remove("cargando");
+  document.body.classList.remove("bloqueo-carga");
+  $("loader").classList.add("saliendo");
+  setTimeout(() => $("loader").classList.add("oculto"), 580);
+}
+
+const timerPorciones = setInterval(() => {
+  if (porcionesComidas < objetivoPorciones) {
+    const p = $("porcion-" + porcionesComidas);
+    if (p) p.classList.add("comida");
+    porcionesComidas++;
+    if (porcionesComidas >= TOTAL_PORCIONES) {
+      clearInterval(timerPorciones);
+      setTimeout(cerrarLoader, 360);
+    }
+  }
+}, 95);
+
+const timerSaltar = setTimeout(() => {
+  if (!loaderCerrado) $("loader-saltar").classList.add("visible");
+}, 2500);
+
+const timerLimite = setTimeout(() => {
+  if (!loaderCerrado) {
+    objetivoPorciones = TOTAL_PORCIONES;
+    setTimeout(cerrarLoader, 900);
+  }
+}, 6000);
+
+$("loader-saltar").onclick = cerrarLoader;
+
+function registrarImagenLista(){
+  imgTerminadas++;
+  const pct = Math.min(100, Math.round((imgTerminadas / TOTAL_IMAGENES) * 100));
+  if (!loaderCerrado) {
+    $("loader-estado").textContent = pct < 100 ? `Cargando fotos (${pct}%)` : "¡Todo listo!";
+  }
+  objetivoPorciones = Math.min(TOTAL_PORCIONES, Math.floor((imgTerminadas / TOTAL_IMAGENES) * TOTAL_PORCIONES));
+  if (imgTerminadas >= TOTAL_IMAGENES) objetivoPorciones = TOTAL_PORCIONES;
+}
+
+/* ---------- CUENTA REGRESIVA AÑO NUEVO ---------- */
+const pad2 = n => String(n).padStart(2, "0");
+
+function actualizarCuentaRegresiva(){
+  const diff = CIERRE_ANIO_NUEVO - Date.now();
+  if (diff > 0) {
+    pedidosCerrados = false;
+    $("cd-d").textContent = pad2(Math.floor(diff / 86400000));
+    $("cd-h").textContent = pad2(Math.floor((diff % 86400000) / 3600000));
+    $("cd-m").textContent = pad2(Math.floor((diff % 3600000) / 60000));
+    $("cd-s").textContent = pad2(Math.floor((diff % 60000) / 1000));
+  } else if (!pedidosCerrados) {
+    pedidosCerrados = true;
+    $("barra-cierre").classList.add("cerrado");
+    $("cierre-activo").classList.add("oculto");
+    $("cierre-vencido").classList.remove("oculto");
+    $("aviso-stock-panel").classList.remove("oculto");
+    $("btn-enviar").textContent = "Consultar stock por WhatsApp";
+    $("btn-stock").href = "https://api.whatsapp.com/send?phone=" + WHATSAPP + "&text=" +
+      encodeURIComponent("Hola Frappu! Quería consultar qué productos tienen disponibles en stock para Año Nuevo.");
+  }
+}
+actualizarCuentaRegresiva();
+setInterval(actualizarCuentaRegresiva, 1000);
+
+/* ---------- GUÍA PLEGABLE ---------- */
+const guia = $("guia");
+const guiaToggle = $("guia-toggle");
+
+function setGuiaPlegada(plegada, guardar = true){
+  guia.classList.toggle("plegada", plegada);
+  guiaToggle.setAttribute("aria-expanded", !plegada);
+  guiaToggle.textContent = plegada ? "Ver pasos" : "Ocultar guía";
+  if (guardar) {
+    try { localStorage.setItem("frappu_guia_plegada", plegada ? "1" : "0"); } catch {}
+  }
+}
+
+try {
+  if (localStorage.getItem("frappu_guia_plegada") === "1") setGuiaPlegada(true, false);
+} catch {}
+
+guiaToggle.onclick = () => setGuiaPlegada(!guia.classList.contains("plegada"));
+
+/* ---------- CONSTRUCCIÓN DEL CATÁLOGO ---------- */
 function el(tag, props = {}, ...hijos){
   const n = Object.assign(document.createElement(tag), props);
   n.append(...hijos);
@@ -397,16 +850,6 @@ function unirLista(arr){
   return arr.slice(0, -1).join(", ") + " y " + arr[arr.length - 1];
 }
 
-const observadorImg = "IntersectionObserver" in window
-  ? new IntersectionObserver((entradas, obs) => {
-      for (const e of entradas) {
-        if (!e.isIntersecting) continue;
-        obs.unobserve(e.target);
-        e.target._cargar && e.target._cargar();
-      }
-    }, {rootMargin: "350px 0px"})
-  : null;
-
 function imagenProducto(p, prioridad){
   const caja = el("div", {
     className: "prod-img",
@@ -418,30 +861,27 @@ function imagenProducto(p, prioridad){
   );
   caja.append(prov);
 
-  const iniciar = () => {
-    const img = new Image();
-    img.alt = p.nombre;
-    img.decoding = "async";
-    if (prioridad) img.fetchPriority = "high";
-    let i = 0;
-    img.onload = () => {
-      caja.classList.add("con-foto");
-      caja.replaceChildren(img);
-    };
-    img.onerror = () => {
-      if (++i < EXTENSIONES.length) {
-        img.src = `${CARPETA_IMG}${p.img}.${EXTENSIONES[i]}`;
-      }
-    };
-    img.src = `${CARPETA_IMG}${p.img}.${EXTENSIONES[0]}`;
-  };
+  const img = new Image();
+  img.alt = p.nombre;
+  img.decoding = "async";
+  if (prioridad) img.fetchPriority = "high";
+  let i = 0;
+  let terminada = false;
+  const marcar = () => { if (!terminada) { terminada = true; registrarImagenLista(); } };
 
-  if (prioridad || !observadorImg) {
-    iniciar();
-  } else {
-    caja._cargar = iniciar;
-    observadorImg.observe(caja);
-  }
+  img.onload = () => {
+    caja.classList.add("con-foto");
+    caja.replaceChildren(img);
+    marcar();
+  };
+  img.onerror = () => {
+    if (++i < EXTENSIONES.length) {
+      img.src = `${CARPETA_IMG}${p.img}.${EXTENSIONES[i]}`;
+    } else {
+      marcar();
+    }
+  };
+  img.src = `${CARPETA_IMG}${p.img}.${EXTENSIONES[0]}`;
   return caja;
 }
 
@@ -457,7 +897,7 @@ function tarjeta(p, catTitulo, numFicha){
   const precio = el("p", {className:"precio"});
   const aviso = el("p", {className:"aviso"});
   aviso.setAttribute("aria-live","polite");
-  const boton = el("button", {type:"button", className:"agregar", textContent:"Agregar al pedido"});
+  const boton = el("button", {type:"button", className:"agregar", textContent:"Agregar al pedido +"});
   const zonas = grupos.map(() => el("div", {className:"opciones"}));
   const zonaTam = el("div", {className:"opciones"});
   const rotulo = p.rotulo || "tamaño";
@@ -555,7 +995,9 @@ function tarjeta(p, catTitulo, numFicha){
 
     const [min, max] = rangoPrecio();
     precio.textContent = min === max ? pesos(min) : "Desde " + pesos(min);
-    boton.classList.toggle("bloqueado", falta() !== "");
+    const f = falta();
+    boton.classList.toggle("bloqueado", f !== "");
+    boton.textContent = f ? "Elegí " + f : "Agregar al pedido +";
     card.classList.remove("falta");
   }
 
@@ -599,7 +1041,7 @@ function tarjeta(p, catTitulo, numFicha){
   boton.onclick = () => {
     const f = falta();
     if (f) {
-      aviso.textContent = "Primero elegí " + f;
+      aviso.textContent = "Primero elegí " + f + " arriba ↑";
       card.classList.remove("falta"); void card.offsetWidth; card.classList.add("falta");
       return;
     }
@@ -624,11 +1066,20 @@ function tarjeta(p, catTitulo, numFicha){
     talle = null;
     pintar(); pintarPedido();
     aviso.textContent = "Agregado al pedido ✓";
+    if (!pulsoHecho) {
+      pulsoHecho = true;
+      $("barra").classList.add("pulso");
+    }
   };
 
   pintar();
   return card;
 }
+
+/* Acceso rápido a la guía desde la barra de categorías */
+const linkGuia = el("a", {href:"#guia", className:"link-guia", textContent:"¿Cómo pedir?"});
+linkGuia.onclick = () => setGuiaPlegada(false);
+$("nav-inner").append(linkGuia);
 
 let contadorFicha = 0;
 CATALOGO.forEach(cat => {
@@ -674,7 +1125,7 @@ function pintarPedido(){
   const cant = [...carrito.values()].reduce((a,i) => a + i.cant, 0);
   $("total").textContent = $("barra-total").textContent = pesos(total);
   $("sena").textContent = pesos(Math.ceil(total / 2));
-  $("barra-cant").textContent = "Ver pedido (" + cant + ")";
+  $("barra-cant").textContent = cant ? `Ver pedido (${cant}) · Enviar →` : "Ver pedido (0)";
 }
 
 $("form").onsubmit = e => {
@@ -690,8 +1141,14 @@ $("form").onsubmit = e => {
   const envio = calcularEnvio();
   const total = calcularTotal();
   const direccion = entrega === "envio" ? $("direccion").value.trim() : "";
+  const tituloMsg = pedidosCerrados
+    ? "*Consulta de stock · Frappu (Año Nuevo)*"
+    : "*Pedido Frappu · Año Nuevo*";
+
   const mensaje = [
-    "*Pedido Frappu*", "",
+    tituloMsg,
+    ...(pedidosCerrados ? ["_(Consulta sujeta a disponibilidad en stock)_"] : []),
+    "",
     ...[...carrito].map(([n,i]) => `• ${i.cant} x ${n}: ${pesos(i.precio * i.cant)}`),
     ...(envio ? [`• Envío a domicilio: ${pesos(envio)}`] : []), "",
     `*Total: ${pesos(total)}*`,
@@ -725,13 +1182,19 @@ function cargarLogo(){
   img.decoding = "async";
   img.fetchPriority = "high";
   let i = 0;
+  let terminada = false;
+  const marcar = () => { if (!terminada) { terminada = true; registrarImagenLista(); } };
+
   img.onload = () => {
     caja.classList.add("con-foto");
     caja.replaceChildren(img);
+    marcar();
   };
   img.onerror = () => {
     if (++i < LOGO_EXT.length) {
       img.src = `${CARPETA_IMG}${LOGO_NOMBRE}.${LOGO_EXT[i]}`;
+    } else {
+      marcar();
     }
   };
   img.src = `${CARPETA_IMG}${LOGO_NOMBRE}.${LOGO_EXT[0]}`;
