@@ -750,13 +750,13 @@ const estaVigente = corteId => ahoraMs() < CORTES[corteId].ts;
    dejá solo ese formato en EXTENSIONES (ej: const EXTENSIONES = ["webp"];) para evitar intentos extra.
 ------------------------------------------------- */
 const CARPETA_IMG = "catalogo/";
-const EXTENSIONES = ["png", "jpg", "jpeg", "webp"];
+const EXTENSIONES = ["webp"];
 const LOGO_NOMBRE = "logo";
-const LOGO_EXT = ["png", "svg", "jpg", "jpeg", "webp"];
+const LOGO_EXT = ["png"];
 
 /* ---------- CATÁLOGO: cambiá precios, fotos o el corte ("c24h" | "c12h" | "c16h") acá ---------- */
 const postre = (g, m) => [
-  ["XL", "33 cm · 16 a 32 personas (doble)", g * 2],
+  ["XL", "33 cm · 16 a 32 personas", g * 2],
   ["Grande", "22 cm · 8 a 16 personas", g],
   ["Mini", "2 a 4 personas", m]
 ];
@@ -792,7 +792,7 @@ const GRUPO_TOPPING = {id:"topping", titulo:"Elegir topping", falta:"el topping"
 const GRUPO_ARRIBA  = {id:"arriba",  titulo:"Elegir qué va arriba", falta:"qué va arriba", etiqueta:"arriba: ", par:true, opciones:ARRIBA};
 
 const CATALOGO = [
- {id:"frios", titulo:"Postres fríos", sub:"Minis (2 a 4 personas), grandes (8 a 16 personas) y versión XL doble (16 a 32 personas)", productos:[
+ {id:"frios", titulo:"Postres fríos", sub:"Minis (2 a 4 personas), grandes (8 a 16 personas) y versión XL (16 a 32 personas)", productos:[
   {nombre:"Chocotorta", img:"chocotorta", ico:"🍰", corte:"c24h", tam:postre(37000,14000)},
   {nombre:"Tiramisú", img:"tiramisu", ico:"☕", corte:"c12h", tam:postre(35000,11500)},
   {nombre:"Cheesecake de Frutos Rojos", img:"cheesecake", ico:"🍓", corte:"c12h", tam:postre(32500,10500)},
