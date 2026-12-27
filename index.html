@@ -27,15 +27,9 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}
 button{cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--texto);outline-offset:2px}
 
-/* ---------- PANTALLA DE CARGA: PASTEL DE 8 PORCIONES + LOGO QUE VUELA ---------- */
-.pagina{
-  transition:filter .6s ease;
-}
-.pagina.cargando{
-  filter:blur(10px);
-  pointer-events:none;
-  user-select:none;
-}
+/* ---------- PANTALLA DE CARGA: PASTEL DE 8 PORCIONES + LOGO EN ESPIRAL ---------- */
+.pagina{transition:filter .95s ease}
+.pagina.cargando{filter:blur(10px);pointer-events:none;user-select:none}
 .loader{
   position:fixed;
   inset:0;
@@ -50,20 +44,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   background:rgba(253,238,243,.86);
   backdrop-filter:blur(12px);
   -webkit-backdrop-filter:blur(12px);
-  transition:opacity .55s ease, backdrop-filter .55s ease, -webkit-backdrop-filter .55s ease;
+  transition:opacity .75s ease, backdrop-filter .75s ease, -webkit-backdrop-filter .75s ease;
 }
-.loader.saliendo{
-  opacity:0;
-  backdrop-filter:blur(0);
-  -webkit-backdrop-filter:blur(0);
-  pointer-events:none;
-}
+.loader.saliendo{opacity:0;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);pointer-events:none}
 .loader.oculto{display:none}
-.torta-wrap{
-  position:relative;
-  width:min(244px, 68vw);
-  height:min(244px, 68vw);
-}
+.torta-wrap{position:relative;width:min(244px, 68vw);height:min(244px, 68vw)}
 .torta-plato{
   position:absolute;
   inset:2%;
@@ -71,7 +56,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   background:var(--blanco);
   border:4px solid var(--rosa);
   box-shadow:0 14px 28px rgba(122,46,79,.16);
-  transition:opacity .35s ease, transform .35s ease;
+  transition:opacity .4s ease, transform .4s ease;
 }
 .torta-plato::after{
   content:"";
@@ -102,12 +87,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   position:fixed;
   z-index:120;
   margin:0;
-  transform-origin:0 0;
+  transform-origin:50% 50%;
   pointer-events:none;
   will-change:transform;
-}
-.loader-logo.en-vuelo{
-  transition:transform .78s cubic-bezier(.22,1,.36,1);
 }
 .torta-svg{
   position:absolute;
@@ -123,10 +105,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   transform-origin:120px 120px;
   transition:transform .46s cubic-bezier(.4,0,.2,1), opacity .36s ease;
 }
-.porcion.comida{
-  transform:translate(14px,-32px) scale(.78);
-  opacity:0;
-}
+.porcion.comida{transform:translate(14px,-32px) scale(.78);opacity:0}
 .loader-titulo{font-size:34px;line-height:1.05;transition:opacity .3s ease, transform .3s ease}
 .loader-sub{font-size:21px;opacity:.9;transition:opacity .3s ease, transform .3s ease}
 .loader-saltar{
@@ -143,7 +122,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .loader-saltar.visible{opacity:1;pointer-events:auto}
 .loader-saltar:hover{background:var(--rosa)}
 
-/* ---------- BARRA SUPERIOR: CUENTA REGRESIVA AÑO NUEVO ---------- */
+/* ---------- BARRA SUPERIOR: CUENTA REGRESIVA ESCALONADA AÑO NUEVO ---------- */
 .barra-cierre{
   position:relative;
   z-index:9;
@@ -152,9 +131,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   padding:10px 16px;
   border-bottom:2px solid var(--rosa-fuerte);
 }
-.barra-cierre.cerrado{
-  background:#5c203b;
-}
+.barra-cierre.cerrado{background:#5c203b}
 .cierre-inner{
   max-width:1280px;
   margin:0 auto;
@@ -171,15 +148,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   font-size:12px;
   -webkit-text-stroke:0;
   letter-spacing:0;
-  opacity:.88;
+  opacity:.9;
   display:block;
-  margin-top:2px;
+  margin-top:3px;
 }
-.reloj{
-  display:flex;
-  align-items:center;
-  gap:6px;
-}
+.reloj{display:flex;align-items:center;gap:6px}
 .reloj-caja{
   background:rgba(255,255,255,.15);
   border:1px solid rgba(249,207,221,.5);
@@ -202,13 +175,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .btn-stock{
   display:inline-flex;
   align-items:center;
-  gap:6px;
+  justify-content:center;
+  gap:8px;
   text-decoration:none;
   background:var(--rosa);
   color:#3f1228;
   border-radius:30px;
-  padding:6px 16px;
-  font-size:21px;
+  padding:8px 20px;
+  font-size:22px;
   transition:transform .15s, background .15s;
 }
 .btn-stock:hover{background:var(--blanco);transform:translateY(-1px)}
@@ -242,12 +216,61 @@ nav.fija .nav-inner{padding-left:16px}
 .nav-inner a:last-child{margin-right:auto}
 .nav-inner a:hover{background:var(--rosa);transform:translateY(-1px)}
 .nav-inner a.link-guia{background:var(--blanco);border:2px dashed var(--rosa-fuerte);padding:3px 14px}
+.nav-estado-cerrado{margin:0 auto;font-size:21px;opacity:.85;white-space:nowrap}
 
 /* Estructura principal aprovechando bien el ancho */
 .layout{max-width:1280px;margin:0 auto;padding:calc((var(--logo-size) - var(--nav-h)) / 2 + 12px) 16px 110px;display:grid;gap:22px}
+.layout.solo-cierre{grid-template-columns:1fr;padding-bottom:56px}
 section{scroll-margin-top:68px;margin-bottom:24px}
 h2{font-size:38px;font-weight:400;margin:4px 0 2px;line-height:1.05}
 .sub{margin-bottom:10px;opacity:.9}
+
+/* ---------- CARTEL DE CIERRE TOTAL (CUANDO NO QUEDAN PRODUCTOS) ---------- */
+.sin-tiempo{
+  max-width:640px;
+  margin:14px auto 0;
+  background:var(--papel);
+  border:2px solid var(--rosa-fuerte);
+  border-radius:24px;
+  padding:34px 24px;
+  text-align:center;
+  box-shadow:0 6px 0 -1px var(--blanco),0 6px 0 1px var(--rosa),0 14px 30px rgba(122,46,79,.1);
+}
+.sin-tiempo-ico{font-size:54px;line-height:1;margin-bottom:10px}
+.sin-tiempo h2{font-size:40px;margin-bottom:10px}
+.sin-tiempo p{
+  font-family:system-ui,sans-serif;
+  font-size:15.5px;
+  -webkit-text-stroke:0;
+  letter-spacing:0;
+  line-height:1.5;
+  max-width:490px;
+  margin:0 auto 12px;
+  opacity:.92;
+}
+.sin-tiempo .nota-frio{
+  font-size:13.5px;
+  background:var(--rosa-suave);
+  border:1px dashed var(--rosa-fuerte);
+  border-radius:14px;
+  padding:10px 14px;
+  margin:14px auto 22px;
+}
+.btn-wsp-cierre{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  text-decoration:none;
+  background:var(--texto);
+  color:var(--blanco);
+  border-radius:30px;
+  padding:13px 28px;
+  font-size:25px;
+  box-shadow:0 8px 18px rgba(122,46,79,.22);
+  transition:transform .15s, background .15s;
+}
+.btn-wsp-cierre:hover{background:#5c203b;transform:translateY(-2px)}
 
 /* ---------- GUÍA RÁPIDA PARA USAR EL CATÁLOGO ---------- */
 .guia{
@@ -259,13 +282,7 @@ h2{font-size:38px;font-weight:400;margin:4px 0 2px;line-height:1.05}
   margin-bottom:22px;
   box-shadow:0 6px 16px rgba(122,46,79,.07);
 }
-.guia-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-}
+.guia-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .guia-titulo{font-size:28px;line-height:1.1}
 .guia-toggle{
   background:var(--rosa-suave);
@@ -361,7 +378,25 @@ h2{font-size:38px;font-weight:400;margin:4px 0 2px;line-height:1.05}
 .prod-placeholder .archivo{font-family:system-ui,sans-serif;font-size:11px;-webkit-text-stroke:0;letter-spacing:0;background:var(--blanco);border:1px solid var(--rosa);border-radius:20px;padding:2px 9px;opacity:.88}
 
 .card-body{grid-area:body;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ficha-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .ficha-tag{font-size:16px;letter-spacing:.7px;text-transform:uppercase;color:var(--rosa-fuerte);-webkit-text-stroke:.15px currentColor;line-height:1}
+.plazo-badge{
+  font-family:system-ui,sans-serif;
+  font-size:11.5px;
+  -webkit-text-stroke:0;
+  letter-spacing:0;
+  background:var(--rosa-suave);
+  border:1px solid var(--rosa);
+  color:var(--texto);
+  border-radius:20px;
+  padding:2px 9px;
+  line-height:1.25;
+}
+.plazo-badge.urgente{
+  background:var(--rosa);
+  border-color:var(--rosa-fuerte);
+  font-weight:600;
+}
 .card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px dashed var(--rosa);padding-bottom:5px}
 .card h3{font-size:31px;font-weight:400;line-height:1.05}
 .precio{font-size:29px;white-space:nowrap}
@@ -391,16 +426,16 @@ h2{font-size:38px;font-weight:400;margin:4px 0 2px;line-height:1.05}
 
 /* Panel de pedido */
 aside{background:var(--blanco);border:2px solid var(--rosa);border-radius:22px;padding:18px}
-.aviso-stock-panel{
-  background:var(--rosa-suave);
-  border:2px dashed var(--rosa-fuerte);
-  border-radius:14px;
-  padding:8px 11px;
-  margin:8px 0 10px;
+.entrega-info{
   font-family:system-ui,sans-serif;
   font-size:12.5px;
   -webkit-text-stroke:0;
   letter-spacing:0;
+  background:var(--rosa-suave);
+  border:1px dashed var(--rosa-fuerte);
+  border-radius:12px;
+  padding:7px 10px;
+  margin:8px 0 6px;
   line-height:1.35;
 }
 .item{display:grid;grid-template-columns:1fr auto;gap:4px 10px;border-bottom:1px solid var(--rosa);padding:10px 0}
@@ -409,7 +444,63 @@ aside{background:var(--blanco);border:2px solid var(--rosa);border-radius:22px;p
 .fila-envio{display:flex;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px dashed var(--rosa)}
 .total{display:flex;justify-content:space-between;font-size:32px;margin-top:10px}
 .sena{display:flex;justify-content:space-between}
-.oculto{display:none}
+
+/* Bloque de datos de transferencia */
+.caja-alias{
+  margin-top:12px;
+  background:var(--rosa-suave);
+  border:2px dashed var(--rosa-fuerte);
+  border-radius:14px;
+  padding:10px 12px;
+  font-family:system-ui,sans-serif;
+  -webkit-text-stroke:0;
+  letter-spacing:0;
+}
+.caja-alias-titulo{
+  font-family:'Pompiere',cursive;
+  font-size:21px;
+  -webkit-text-stroke:.2px currentColor;
+  letter-spacing:.3px;
+  margin-bottom:6px;
+  line-height:1.1;
+}
+.alias-fila{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  background:var(--blanco);
+  border:1.5px solid var(--rosa);
+  border-radius:10px;
+  padding:6px 8px 6px 10px;
+}
+.alias-codigo{
+  font-size:14.5px;
+  font-weight:700;
+  letter-spacing:.5px;
+  user-select:all;
+  word-break:break-all;
+}
+.btn-copiar{
+  flex:0 0 auto;
+  background:var(--texto);
+  color:var(--blanco);
+  border:0;
+  border-radius:20px;
+  padding:5px 11px;
+  font-family:system-ui,sans-serif;
+  font-size:12px;
+  font-weight:600;
+  -webkit-text-stroke:0;
+  letter-spacing:0;
+  transition:background .15s, transform .15s;
+}
+.btn-copiar:hover{background:#5c203b}
+.btn-copiar.copiado{background:#2f7d4b}
+.alias-titular{font-size:12px;margin-top:6px;line-height:1.3;opacity:.92}
+.alias-nota{font-size:11.5px;margin-top:4px;line-height:1.35;opacity:.82}
+
+.oculto{display:none !important}
 label{display:block;margin-top:12px}
 .entrega-titulo{margin-top:12px;margin-bottom:6px}
 aside .opciones{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -423,7 +514,7 @@ input{width:100%;border:2px solid var(--rosa);border-radius:12px;padding:8px 10p
 
 @media (prefers-reduced-motion:reduce){
   .card.falta,.barra.pulso{animation:none}
-  .pagina,.loader,.porcion,.loader-logo.en-vuelo{transition:none}
+  .pagina,.loader,.porcion{transition:none}
   html{scroll-behavior:auto}
 }
 
@@ -465,6 +556,7 @@ input{width:100%;border:2px solid var(--rosa);border-radius:12px;padding:8px 10p
 }
 @media (min-width:960px){
   .layout{grid-template-columns:minmax(0,1fr) 340px;padding-bottom:36px}
+  .layout.solo-cierre{grid-template-columns:1fr}
   aside{position:sticky;top:68px;align-self:start;max-height:calc(100vh - 84px);overflow-y:auto}
   .barra,.cerrar{display:none}
 }
@@ -489,14 +581,14 @@ input{width:100%;border:2px solid var(--rosa);border-radius:12px;padding:8px 10p
 </div>
 
 <div class="pagina cargando" id="pagina">
-  <!-- Barra superior: cuenta regresiva de Año Nuevo -->
-  <div class="barra-cierre" id="barra-cierre" role="region" aria-label="Cierre de pedidos de Año Nuevo">
+  <!-- Barra superior: cuenta regresiva escalonada de Año Nuevo -->
+  <div class="barra-cierre" id="barra-cierre" role="region" aria-label="Horarios de cierre de pedidos de Año Nuevo">
     <div class="cierre-inner" id="cierre-activo">
       <div class="cierre-texto">
-        🥂 Pedidos de Año Nuevo abiertos hasta el <strong>31/12 a las 08:00 hs</strong>
-        <span class="cierre-nota">Pasado ese horario, se ofrecerá únicamente lo disponible en stock.</span>
+        <span id="cierre-titulo">🥂 Próximo cierre: 30/12 a las 20:00 hs</span>
+        <span class="cierre-nota" id="cierre-nota">Entregas del 31/12 a las 20:00 hs · Algunos postres requieren 24 hs de frío para tomar consistencia.</span>
       </div>
-      <div class="reloj" aria-label="Tiempo restante para pedir">
+      <div class="reloj" aria-label="Tiempo restante hasta el próximo cierre">
         <div class="reloj-caja"><span class="reloj-num" id="cd-d">00</span><span class="reloj-uni">Días</span></div>
         <div class="reloj-caja"><span class="reloj-num" id="cd-h">00</span><span class="reloj-uni">Hs</span></div>
         <div class="reloj-caja"><span class="reloj-num" id="cd-m">00</span><span class="reloj-uni">Min</span></div>
@@ -505,10 +597,10 @@ input{width:100%;border:2px solid var(--rosa);border-radius:12px;padding:8px 10p
     </div>
     <div class="cierre-inner oculto" id="cierre-vencido">
       <div class="cierre-texto">
-        ✨ Cerraron los pedidos por encargo de Año Nuevo
-        <span class="cierre-nota">Ahora trabajamos únicamente con los productos disponibles en stock.</span>
+        ✨ Cerraron los pedidos por encargo para esta noche (entregas 20:00 hs)
+        <span class="cierre-nota">Consultanos por WhatsApp si quedó algún producto disponible en stock.</span>
       </div>
-      <a class="btn-stock" id="btn-stock" target="_blank" rel="noopener">Consultar stock por WhatsApp →</a>
+      <a class="btn-stock" id="btn-stock-top" target="_blank" rel="noopener">Consultar stock por WhatsApp →</a>
     </div>
   </div>
 
@@ -527,7 +619,7 @@ input{width:100%;border:2px solid var(--rosa);border-radius:12px;padding:8px 10p
     <div class="nav-inner" id="nav-inner"></div>
   </nav>
 
-  <div class="layout">
+  <div class="layout" id="layout">
     <main id="catalogo">
       <div class="guia" id="guia" aria-label="Cómo usar el catálogo">
         <div class="guia-head">
@@ -546,30 +638,48 @@ input{width:100%;border:2px solid var(--rosa);border-radius:12px;padding:8px 10p
             <span class="paso-num">2</span>
             <div>
               <strong>Tocá "Agregar al pedido"</strong>
-              <p>Podés sumar todos los productos que quieras. Si repetís uno con otro sabor, se agregan aparte.</p>
+              <p>Podés sumar todos los productos que quieras. Cada ficha muestra hasta qué hora se puede encargar.</p>
             </div>
           </div>
           <div class="paso">
             <span class="paso-num">3</span>
             <div>
-              <strong>Mandalo por WhatsApp</strong>
-              <p>Tocá <b>"Ver pedido"</b> abajo (o en el panel derecho), poné tu nombre, retiro o envío y listo. Se reserva con 50% de seña.</p>
+              <strong>Mandalo y señalo por transferencia</strong>
+              <p>Tocá <b>"Ver pedido"</b> abajo (o en el panel derecho), copiá el alias para transferir el 50% y mandá el pedido y el comprobante por WhatsApp.</p>
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Mensaje cuando desaparece el último producto (31/12 16:00 hs) -->
+      <div class="sin-tiempo oculto" id="sin-tiempo" role="status">
+        <div class="sin-tiempo-ico">🍰</div>
+        <h2>Ups, parece que ya no hay tiempo para pedir</h2>
+        <p>Ya cerraron los encargos para las entregas de esta noche a las 20:00 hs, pero puede que haya quedado algo listo para llevar.</p>
+        <p class="nota-frio">Tomamos esta medida porque nuestros postres y elaboraciones necesitan el tiempo justo de preparación y frío para llegar con la consistencia perfecta a tu mesa.</p>
+        <a class="btn-wsp-cierre" id="btn-wsp-cierre" target="_blank" rel="noopener">Consultar por WhatsApp si quedó algo →</a>
       </div>
     </main>
 
     <aside id="pedido" aria-label="Tu pedido">
       <button class="cerrar" id="cerrar" type="button">Seguir eligiendo</button>
       <h2>Tu pedido</h2>
-      <p id="aviso-stock-panel" class="aviso-stock-panel oculto">
-        Los pedidos por encargo para Año Nuevo ya cerraron. Podés enviarnos igual tu selección por WhatsApp para confirmar qué tenemos en stock.
-      </p>
+      <p class="entrega-info">🥂 Entregas de Año Nuevo: <strong>31/12 a las 20:00 hs</strong>.</p>
       <div id="items"></div>
       <div id="fila-envio" class="fila-envio oculto"><span>Envío a domicilio</span><span id="envio-monto">$1.500</span></div>
       <div class="total"><span>Total</span><span id="total">$0</span></div>
       <div class="sena"><span>Seña (50%)</span><span id="sena">$0</span></div>
+
+      <div class="caja-alias" aria-label="Datos para transferir la seña">
+        <p class="caja-alias-titulo">💳 Datos para la seña (transferencia)</p>
+        <div class="alias-fila">
+          <span class="alias-codigo" id="alias-codigo">FACURETA2302</span>
+          <button type="button" class="btn-copiar" id="btn-copiar">Copiar alias</button>
+        </div>
+        <p class="alias-titular">Titular: <strong id="alias-titular">Facundo Martin Retamozo Perez</strong></p>
+        <p class="alias-nota">Para confirmar tu pedido, transferí el 50% de seña y mandanos el comprobante por WhatsApp. El saldo restante se abona al entregar.</p>
+      </div>
+
       <form id="form" novalidate>
         <label>Nombre y Apellido<input id="nombre" autocomplete="name" placeholder="Ej: María López"></label>
         <p class="entrega-titulo">¿Cómo recibís tu pedido?</p>
@@ -593,7 +703,44 @@ input{width:100%;border:2px solid var(--rosa);border-radius:12px;padding:8px 10p
 <script>
 const WHATSAPP = "5493735536700";
 const COSTO_ENVIO = 1500;
-const CIERRE_ANIO_NUEVO = new Date("2026-12-31T08:00:00-03:00").getTime();
+const ALIAS = "FACURETA2302";
+const TITULAR = "Facundo Martin Retamozo Perez";
+const MSG_STOCK = "Hola! ¿Queda algo disponible para esta noche?";
+
+/* ---------- HORARIOS DE CIERRE (entregas 31/12 a las 20:00 hs) ----------
+   Para probar en cada horario sin cambiar el reloj, poné una fecha en AHORA_TEST
+   y después dejalo en null antes de subirlo.
+-------------------------------------------------------------------------- */
+const AHORA_TEST = null;
+const INICIO_REAL = Date.now();
+const BASE_TEST = AHORA_TEST ? new Date(AHORA_TEST).getTime() : null;
+const ahoraMs = () => BASE_TEST !== null ? BASE_TEST + (Date.now() - INICIO_REAL) : Date.now();
+
+const CORTES = {
+  c24h: {
+    ts: new Date("2026-12-30T20:00:00-03:00").getTime(),
+    badge: "⏳ Hasta 30/12 · 20:00 hs (24 hs de frío)",
+    urgente: true,
+    titulo: "❄️ Cierre 24 hs antes: 30/12 a las 20:00 hs",
+    nota: "Cassata, Lemon Pie y Chocotorta cierran primero porque necesitan 24 hs de frío para tomar consistencia."
+  },
+  c12h: {
+    ts: new Date("2026-12-31T12:00:00-03:00").getTime(),
+    badge: "⏳ Hasta 31/12 · 12:00 hs",
+    urgente: false,
+    titulo: "🥂 Próximo cierre: 31/12 a las 12:00 hs",
+    nota: "Entregas a las 20:00 hs · A las 12:00 cierran los postres fríos, panes dulces, budines, tartas frutales/ricota, pastafrola, alfajores y panificados."
+  },
+  c16h: {
+    ts: new Date("2026-12-31T16:00:00-03:00").getTime(),
+    badge: "⏳ Hasta 31/12 · 16:00 hs",
+    urgente: false,
+    titulo: "🍫 Último cierre: 31/12 a las 16:00 hs",
+    nota: "Último turno para entregas de hoy a las 20:00 hs: Tarta de Coco y Tarta de Chocolate."
+  }
+};
+const ORDEN_CORTES = ["c24h", "c12h", "c16h"];
+const estaVigente = corteId => ahoraMs() < CORTES[corteId].ts;
 
 /* ---------- LOGO Y FOTOS DE PRODUCTOS ----------
    Guardá el logo y las fotos dentro de la carpeta "catalogo/":
@@ -607,7 +754,7 @@ const EXTENSIONES = ["png", "jpg", "jpeg", "webp"];
 const LOGO_NOMBRE = "logo";
 const LOGO_EXT = ["png", "svg", "jpg", "jpeg", "webp"];
 
-/* ---------- CATÁLOGO: cambiá los precios o nombres de imagen acá ---------- */
+/* ---------- CATÁLOGO: cambiá precios, fotos o el corte ("c24h" | "c12h" | "c16h") acá ---------- */
 const postre = (g, m) => [
   ["XL", "33 cm · 16 a 32 personas (doble)", g * 2],
   ["Grande", "22 cm · 8 a 16 personas", g],
@@ -646,18 +793,18 @@ const GRUPO_ARRIBA  = {id:"arriba",  titulo:"Elegir qué va arriba", falta:"qué
 
 const CATALOGO = [
  {id:"frios", titulo:"Postres fríos", sub:"Minis (2 a 4 personas), grandes (8 a 16 personas) y versión XL doble (16 a 32 personas)", productos:[
-  {nombre:"Chocotorta", img:"chocotorta", ico:"🍰", tam:postre(37000,14000)},
-  {nombre:"Tiramisú", img:"tiramisu", ico:"☕", tam:postre(35000,11500)},
-  {nombre:"Cheesecake de Frutos Rojos", img:"cheesecake", ico:"🍓", tam:postre(32500,10500)},
-  {nombre:"Lemon Pie", img:"lemon-pie", ico:"🍋", tam:postre(40500,14000)},
-  {nombre:"Torta Helada (Cassata)", img:"torta-helada", ico:"🍨", detalle:"Podés elegir 1, 2 o los 3 sabores",
+  {nombre:"Chocotorta", img:"chocotorta", ico:"🍰", corte:"c24h", tam:postre(37000,14000)},
+  {nombre:"Tiramisú", img:"tiramisu", ico:"☕", corte:"c12h", tam:postre(35000,11500)},
+  {nombre:"Cheesecake de Frutos Rojos", img:"cheesecake", ico:"🍓", corte:"c12h", tam:postre(32500,10500)},
+  {nombre:"Lemon Pie", img:"lemon-pie", ico:"🍋", corte:"c24h", tam:postre(40500,14000)},
+  {nombre:"Torta Helada (Cassata)", img:"torta-helada", ico:"🍨", corte:"c24h", detalle:"Podés elegir 1, 2 o los 3 sabores",
     grupos:[{id:"sabores", titulo:"Elegir sabores (al menos 1)", falta:"al menos un sabor", multi:true, opciones:["Chocolate","Vainilla","Frutilla"]}],
     tam:[["2 kg","",40000],["1 kg","",20000]]}
  ]},
  {id:"pandulce", titulo:"Pan dulce navideño", sub:"Artesanales, 500 g", productos:[
-  {nombre:"Pan dulce común", img:"pan-dulce-comun", ico:"🎄", detalle:"Sin decoración · 500 g", precio:6000,
+  {nombre:"Pan dulce común", img:"pan-dulce-comun", ico:"🎄", corte:"c12h", detalle:"Sin decoración · 500 g", precio:6000,
     grupos:[{id:"sabor", titulo:"Elegir sabor", falta:"el sabor", opciones:SABORES_PANDULCE}]},
-  {nombre:"Pan dulce decorado", img:"pan-dulce-decorado", ico:"✨", detalle:"Con decoración encima · 500 g", precio:10000,
+  {nombre:"Pan dulce decorado", img:"pan-dulce-decorado", ico:"✨", corte:"c12h", detalle:"Con decoración encima · 500 g", precio:10000,
     grupos:[
       {id:"sabor", titulo:"Elegir sabor", falta:"el sabor", opciones:SABORES_PANDULCE},
       GRUPO_TOPPING,
@@ -665,15 +812,15 @@ const CATALOGO = [
     ]}
  ]},
  {id:"tartas", titulo:"Tartas", productos:[
-  {nombre:"Tarta Frutal Multifruta", img:"tarta-multifruta", ico:"🥝", tam:tarta(32500,21500,10000)},
-  {nombre:"Tarta Frutal de Durazno", img:"tarta-durazno", ico:"🍑", tam:tarta(30000,21000,9500)},
-  {nombre:"Tarta Frutal de Frutilla", img:"tarta-frutilla", ico:"🍓", tam:tarta(30000,21000,9500)},
-  {nombre:"Tarta de Coco", img:"tarta-coco", ico:"🥥", tam:tarta(16000,11500,5000)},
-  {nombre:"Tarta de Chocolate", img:"tarta-chocolate", ico:"🍫", tam:tarta(21000,13500,6500)},
-  {nombre:"Tarta de Ricota", img:"tarta-ricota", ico:"🥧", tam:tarta(19500,13500,6500)}
+  {nombre:"Tarta Frutal Multifruta", img:"tarta-multifruta", ico:"🥝", corte:"c12h", tam:tarta(32500,21500,10000)},
+  {nombre:"Tarta Frutal de Durazno", img:"tarta-durazno", ico:"🍑", corte:"c12h", tam:tarta(30000,21000,9500)},
+  {nombre:"Tarta Frutal de Frutilla", img:"tarta-frutilla", ico:"🍓", corte:"c12h", tam:tarta(30000,21000,9500)},
+  {nombre:"Tarta de Coco", img:"tarta-coco", ico:"🥥", corte:"c16h", tam:tarta(16000,11500,5000)},
+  {nombre:"Tarta de Chocolate", img:"tarta-chocolate", ico:"🍫", corte:"c16h", tam:tarta(21000,13500,6500)},
+  {nombre:"Tarta de Ricota", img:"tarta-ricota", ico:"🥧", corte:"c12h", tam:tarta(19500,13500,6500)}
  ]},
  {id:"pastafrolas", titulo:"Pastafrolas", productos:[
-  {nombre:"Pastafrola", img:"pastafrola", ico:"🥧",
+  {nombre:"Pastafrola", img:"pastafrola", ico:"🥧", corte:"c12h",
     grupos:[{id:"sabor", titulo:"Elegir sabor", falta:"el sabor", opciones:[
       {nombre:"Membrillo"},
       {nombre:"Batata"},
@@ -682,10 +829,10 @@ const CATALOGO = [
     tam:frola(10500,7000,3500)}
  ]},
  {id:"budines", titulo:"Budines", sub:"Artesanales, comunes o decorados", productos:[
-  {nombre:"Budín artesanal común", img:"budin-comun", ico:"🧁", detalle:"Sin decoración",
+  {nombre:"Budín artesanal común", img:"budin-comun", ico:"🧁", corte:"c12h", detalle:"Sin decoración",
     grupos:[{id:"sabor", titulo:"Elegir sabor", falta:"el sabor", opciones:SABORES_BUDIN}],
     tam:[["150 g","",2000],["300 g","",4000],["500 g","",6500]]},
-  {nombre:"Budín artesanal decorado", img:"budin-decorado", ico:"✨", detalle:"Con decoración encima",
+  {nombre:"Budín artesanal decorado", img:"budin-decorado", ico:"✨", corte:"c12h", detalle:"Con decoración encima",
     grupos:[
       {id:"sabor", titulo:"Elegir sabor", falta:"el sabor", opciones:SABORES_BUDIN},
       GRUPO_TOPPING,
@@ -694,50 +841,89 @@ const CATALOGO = [
     tam:[["150 g","",4000],["300 g","",6000],["500 g","",8500]]}
  ]},
  {id:"alfajores", titulo:"Alfajores", sub:"Para compartir o acompañar tu pedido", productos:[
-  {nombre:"Alfajores de Coco", img:"alfajores-coco", ico:"🥥", rotulo:"cantidad",
+  {nombre:"Alfajores de Coco", img:"alfajores-coco", ico:"🥥", corte:"c12h", rotulo:"cantidad",
     grupos:[{id:"masa", titulo:"Elegir masa", falta:"si son de harina o maicena", opciones:[
       {nombre:"Harina"},
       {nombre:"Maicena", extra:[1500,2500]}
     ]}],
     tam:docenas(5000,8000)},
-  {nombre:"Alfajores de Chocolate", img:"alfajores-chocolate", ico:"🍫", rotulo:"cantidad",
+  {nombre:"Alfajores de Chocolate", img:"alfajores-chocolate", ico:"🍫", corte:"c12h", rotulo:"cantidad",
     grupos:[{id:"tipo", titulo:"Elegir chocolate", falta:"el tipo de chocolate", opciones:["Chocolate blanco","Cacao","Chocolate con leche"]}],
     tam:docenas(11000,19500)}
  ]},
  {id:"panes", titulo:"Panes", sub:"Artesanales, 400 g", productos:[
-  {nombre:"Pan casero tradicional", img:"pan-casero", ico:"🍞", precio:2500},
-  {nombre:"Pan de molde / lactal", img:"pan-molde", ico:"🍞", precio:3000,
+  {nombre:"Pan casero tradicional", img:"pan-casero", ico:"🍞", corte:"c12h", precio:2500},
+  {nombre:"Pan de molde / lactal", img:"pan-molde", ico:"🍞", corte:"c12h", precio:3000,
     grupos:[{id:"tipo", titulo:"Elegir tipo", falta:"el tipo de pan", opciones:[
       {nombre:"De molde", extra:0},
       {nombre:"Lactal", extra:500}
     ]}]},
-  {nombre:"Pan integral", img:"pan-integral", ico:"🌾", precio:3500,
+  {nombre:"Pan integral", img:"pan-integral", ico:"🌾", corte:"c12h", precio:3500,
     grupos:[{id:"tipo", titulo:"Elegir tipo", falta:"el tipo de pan integral", opciones:[
       {nombre:"Tradicional", extra:0},
       {nombre:"Lactal", extra:1500}
     ]}]},
-  {nombre:"Pan relleno de jamón y queso", img:"pan-jamon-queso", ico:"🥖", precio:6000}
+  {nombre:"Pan relleno de jamón y queso", img:"pan-jamon-queso", ico:"🥖", corte:"c12h", precio:6000}
  ]},
  {id:"salados", titulo:"Salados", productos:[
-  {nombre:"Pancitos saborizados de salame", img:"pancitos-salame", ico:"🥐", rotulo:"cantidad",
+  {nombre:"Pancitos saborizados de salame", img:"pancitos-salame", ico:"🥐", corte:"c12h", rotulo:"cantidad",
     grupos:[{id:"tipo", titulo:"Elegir tipo", falta:"si son comunes o integrales", opciones:[
       {nombre:"Comunes"},
       {nombre:"Integrales", extra:[1000,1000]}
     ]}],
     tam:docenas(4000,6500)},
-  {nombre:"Libritos de jamón y queso", img:"libritos-jamon-queso", ico:"🥐", rotulo:"cantidad", tam:docenas(6500,10000)}
+  {nombre:"Libritos de jamón y queso", img:"libritos-jamon-queso", ico:"🥐", corte:"c12h", rotulo:"cantidad", tam:docenas(6500,10000)}
  ]}
 ];
 
 const $ = id => document.getElementById(id);
 const pesos = n => "$" + n.toLocaleString("de-DE");
 const carrito = new Map();
-let pedidosCerrados = false;
+const seccionesDOM = [];
 let pulsoHecho = false;
+let etapaActual = null;
 
-/* ---------- DIBUJO DEL PASTEL (8 PORCIONES SOBRE EL LOGO) Y VUELO AL HEADER ---------- */
+$("alias-codigo").textContent = ALIAS;
+$("alias-titular").textContent = TITULAR;
+
+const urlWspStock = "https://api.whatsapp.com/send?phone=" + WHATSAPP + "&text=" + encodeURIComponent(MSG_STOCK);
+$("btn-stock-top").href = urlWspStock;
+$("btn-wsp-cierre").href = urlWspStock;
+
+/* ---------- COPIAR ALIAS (con respaldo para navegadores internos) ---------- */
+let timerCopiado = null;
+$("btn-copiar").onclick = async () => {
+  const btn = $("btn-copiar");
+  let ok = false;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(ALIAS);
+      ok = true;
+    } catch {}
+  }
+  if (!ok) {
+    const aux = document.createElement("textarea");
+    aux.value = ALIAS;
+    aux.setAttribute("readonly", "");
+    aux.style.cssText = "position:fixed;left:-9999px;top:0";
+    document.body.appendChild(aux);
+    aux.select();
+    try { ok = document.execCommand("copy"); } catch {}
+    aux.remove();
+  }
+  clearTimeout(timerCopiado);
+  btn.textContent = ok ? "¡Copiado! ✓" : "Seleccionalo ↑";
+  btn.classList.toggle("copiado", ok);
+  timerCopiado = setTimeout(() => {
+    btn.textContent = "Copiar alias";
+    btn.classList.remove("copiado");
+  }, 2200);
+};
+
+/* ---------- DIBUJO DEL PASTEL (8 PORCIONES SOBRE EL LOGO) Y ESPIRAL AL HEADER ---------- */
 const TOTAL_PORCIONES = 8;
-const TOTAL_IMAGENES = 1 + CATALOGO.reduce((sum, cat) => sum + cat.productos.length, 0);
+const TOTAL_IMAGENES = 1 + CATALOGO.reduce((sum, cat) =>
+  sum + cat.productos.filter(p => estaVigente(p.corte)).length, 0);
 let imgTerminadas = 0;
 let porcionesComidas = 0;
 let objetivoPorciones = 0;
@@ -769,23 +955,76 @@ let loaderCerrado = false;
     html += `
       <g transform="rotate(${rot} 120 120)">
         <g class="porcion" id="porcion-${i}">
-          <!-- Base de pastel rosa (radio 96 cubre por completo el logo redondo de abajo) -->
           <path d="M 120 120 L 120 24 A 96 96 0 0 1 187.88 52.12 Z" fill="#f5a7c3" stroke="#e88aab" stroke-width="1.6" stroke-linejoin="round"/>
-          <!-- Capa superior de crema blanca -->
           <path d="M 120 120 L 120 33 A 87 87 0 0 1 181.52 58.48 Z" fill="#fffdfd" stroke="#f9cfdd" stroke-width="1.1" stroke-linejoin="round"/>
-          <!-- Copitos de crema en el borde -->
           <circle cx="133.2" cy="45.2" r="8.6" fill="#ffffff" stroke="#f9cfdd" stroke-width="1.4"/>
           <circle cx="149.1" cy="49.8" r="9.6" fill="#ffffff" stroke="#f9cfdd" stroke-width="1.4"/>
           <circle cx="163.6" cy="57.7" r="8.6" fill="#ffffff" stroke="#f9cfdd" stroke-width="1.4"/>
-          <!-- Fresa o copito central -->
           ${deco}
-          <!-- Línea sutil de corte -->
           <line x1="120" y1="120" x2="120" y2="24" stroke="#ffffff" stroke-width="1.6" opacity=".88"/>
         </g>
       </g>`;
   }
   cont.innerHTML = html;
 })();
+
+function puntoBezier(p0, p1, p2, p3, t){
+  const u = 1 - t;
+  const tt = t * t, uu = u * u;
+  const uuu = uu * u, ttt = tt * t;
+  return [
+    uuu * p0[0] + 3 * uu * t * p1[0] + 3 * u * tt * p2[0] + ttt * p3[0],
+    uuu * p0[1] + 3 * uu * t * p1[1] + 3 * u * tt * p2[1] + ttt * p3[1]
+  ];
+}
+
+function crearTablaEspiral(from, to){
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const dx = (to.left + to.width / 2) - (from.left + from.width / 2);
+  const dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+
+  const margenDer = Math.max(46, vw - from.right - 12);
+  const margenAba = Math.max(46, vh - from.bottom - 12);
+  const rx = Math.min(margenDer * 0.92, 128);
+  const ry = Math.min(margenAba * 0.56, rx * 0.82, 92);
+
+  const p0 = [0, 0];
+  const p1 = [rx * 0.30, -ry * 0.88];
+  const p2 = [rx * 1.42, -ry * 0.05];
+  const p3 = [rx * 0.30,  ry * 0.78];
+
+  const q0 = p3;
+  const q1 = [p3[0] + (p3[0] - p2[0]) * 0.58, p3[1] + (p3[1] - p2[1]) * 0.58];
+  const q2 = [dx, dy + Math.max(85, Math.abs(dy) * 0.58)];
+  const q3 = [dx, dy];
+
+  const pasos = 40;
+  const puntos = [];
+  for (let i = 0; i <= pasos; i++) puntos.push(puntoBezier(p0, p1, p2, p3, i / pasos));
+  for (let i = 1; i <= pasos; i++) puntos.push(puntoBezier(q0, q1, q2, q3, i / pasos));
+
+  const largos = [0];
+  let total = 0;
+  for (let i = 1; i < puntos.length; i++) {
+    total += Math.hypot(puntos[i][0] - puntos[i - 1][0], puntos[i][1] - puntos[i - 1][1]);
+    largos.push(total);
+  }
+  return {puntos, largos, total};
+}
+
+function muestrearRecorrido(tabla, progreso){
+  const objetivo = progreso * tabla.total;
+  const {puntos, largos} = tabla;
+  let i = 1;
+  while (i < largos.length - 1 && largos[i] < objetivo) i++;
+  const tramo = largos[i] - largos[i - 1];
+  const f = tramo > 0 ? (objetivo - largos[i - 1]) / tramo : 0;
+  return [
+    puntos[i - 1][0] + (puntos[i][0] - puntos[i - 1][0]) * f,
+    puntos[i - 1][1] + (puntos[i][1] - puntos[i - 1][1]) * f
+  ];
+}
 
 function finalizarTransicionLogo(logoCarga){
   const logoFinal = $("logo");
@@ -806,10 +1045,10 @@ function lanzarLogoAlHeader(rapido = false){
     const p = $("porcion-" + i);
     if (p) p.classList.add("comida");
   }
-  $("loader-estado").textContent = "¡Listo! Ya podés elegir";
+  $("loader-estado").textContent = "¡Listo!";
 
   const sinAnimacion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const pausa = rapido ? 90 : 280;
+  const pausa = rapido ? 90 : 260;
 
   setTimeout(() => {
     const loader = $("loader");
@@ -826,11 +1065,10 @@ function lanzarLogoAlHeader(rapido = false){
       pagina.classList.remove("cargando");
       document.body.classList.remove("bloqueo-carga");
       loader.classList.add("saliendo");
-      setTimeout(() => loader.classList.add("oculto"), 560);
+      setTimeout(() => loader.classList.add("oculto"), 600);
       return;
     }
 
-    // Desprendemos el logo del overlay a posición fija exacta antes de difuminar el loader
     document.body.appendChild(logoCarga);
     logoCarga.classList.add("volando");
     logoCarga.style.left = from.left + "px";
@@ -839,30 +1077,33 @@ function lanzarLogoAlHeader(rapido = false){
     logoCarga.style.height = from.height + "px";
     logoCarga.style.transform = "translate3d(0,0,0) scale(1)";
 
-    void logoCarga.offsetWidth; // Reflow para fijar el punto de partida
-
-    const dx = to.left - from.left;
-    const dy = to.top - from.top;
-    const escala = to.width / from.width;
+    const tabla = crearTablaEspiral(from, to);
+    const escalaFinal = to.width / from.width;
+    const duracion = rapido ? 780 : 1220;
 
     loader.classList.add("despegando", "saliendo");
     pagina.classList.remove("cargando");
-    logoCarga.classList.add("en-vuelo");
-    logoCarga.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${escala})`;
 
-    let aterrizado = false;
-    const alLlegar = () => {
-      if (aterrizado) return;
-      aterrizado = true;
-      document.body.classList.remove("bloqueo-carga");
-      loader.classList.add("oculto");
-      finalizarTransicionLogo(logoCarga);
-    };
+    const inicio = performance.now();
+    const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-    logoCarga.addEventListener("transitionend", e => {
-      if (e.propertyName === "transform") alLlegar();
-    }, {once: true});
-    setTimeout(alLlegar, 860);
+    function animar(ahora){
+      const t = Math.min(1, (ahora - inicio) / duracion);
+      const u = easeInOutCubic(t);
+      const [x, y] = muestrearRecorrido(tabla, u);
+      const escala = 1 + (escalaFinal - 1) * u;
+      logoCarga.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${escala.toFixed(4)})`;
+
+      if (t < 1) {
+        requestAnimationFrame(animar);
+      } else {
+        document.body.classList.remove("bloqueo-carga");
+        loader.classList.add("oculto");
+        finalizarTransicionLogo(logoCarga);
+      }
+    }
+
+    requestAnimationFrame(animar);
   }, pausa);
 }
 
@@ -900,31 +1141,6 @@ function registrarImagenLista(){
   objetivoPorciones = Math.min(TOTAL_PORCIONES, Math.floor((imgTerminadas / TOTAL_IMAGENES) * TOTAL_PORCIONES));
   if (imgTerminadas >= TOTAL_IMAGENES) objetivoPorciones = TOTAL_PORCIONES;
 }
-
-/* ---------- CUENTA REGRESIVA AÑO NUEVO ---------- */
-const pad2 = n => String(n).padStart(2, "0");
-
-function actualizarCuentaRegresiva(){
-  const diff = CIERRE_ANIO_NUEVO - Date.now();
-  if (diff > 0) {
-    pedidosCerrados = false;
-    $("cd-d").textContent = pad2(Math.floor(diff / 86400000));
-    $("cd-h").textContent = pad2(Math.floor((diff % 86400000) / 3600000));
-    $("cd-m").textContent = pad2(Math.floor((diff % 3600000) / 60000));
-    $("cd-s").textContent = pad2(Math.floor((diff % 60000) / 1000));
-  } else if (!pedidosCerrados) {
-    pedidosCerrados = true;
-    $("barra-cierre").classList.add("cerrado");
-    $("cierre-activo").classList.add("oculto");
-    $("cierre-vencido").classList.remove("oculto");
-    $("aviso-stock-panel").classList.remove("oculto");
-    $("btn-enviar").textContent = "Consultar stock por WhatsApp";
-    $("btn-stock").href = "https://api.whatsapp.com/send?phone=" + WHATSAPP + "&text=" +
-      encodeURIComponent("Hola Frappu! Quería consultar qué productos tienen disponibles en stock para Año Nuevo.");
-  }
-}
-actualizarCuentaRegresiva();
-setInterval(actualizarCuentaRegresiva, 1000);
 
 /* ---------- GUÍA PLEGABLE ---------- */
 const guia = $("guia");
@@ -977,6 +1193,8 @@ function imagenProducto(p, prioridad){
   );
   caja.append(prov);
 
+  if (!estaVigente(p.corte)) return caja;
+
   const img = new Image();
   img.alt = p.nombre;
   img.decoding = "async";
@@ -1017,6 +1235,7 @@ function tarjeta(p, catTitulo, numFicha){
   const zonas = grupos.map(() => el("div", {className:"opciones"}));
   const zonaTam = el("div", {className:"opciones"});
   const rotulo = p.rotulo || "tamaño";
+  const infoCorte = CORTES[p.corte];
 
   const extraActual = tIdx => grupos.reduce((sum, g, gi) => {
     if (g.multi || sel[gi] === null) return sum;
@@ -1117,14 +1336,15 @@ function tarjeta(p, catTitulo, numFicha){
     card.classList.remove("falta");
   }
 
+  const meta = el("div", {className:"ficha-meta"},
+    el("span", {className:"ficha-tag", textContent:`${catTitulo} · Ficha ${String(numFicha).padStart(2,"0")}`}),
+    el("span", {className:"plazo-badge" + (infoCorte.urgente ? " urgente" : ""), textContent: infoCorte.badge})
+  );
   const head = el("div", {className:"card-head"},
     el("h3", {textContent:p.nombre}),
     precio
   );
-  body.append(
-    el("span", {className:"ficha-tag", textContent:`${catTitulo} · Ficha ${String(numFicha).padStart(2,"0")}`}),
-    head
-  );
+  body.append(meta, head);
   if (p.detalle) body.append(el("p", {className:"detalle", textContent:p.detalle}));
 
   for (let gi = 0; gi < grupos.length; gi++) {
@@ -1155,6 +1375,10 @@ function tarjeta(p, catTitulo, numFicha){
   card.append(media, body, foot);
 
   boton.onclick = () => {
+    if (!estaVigente(p.corte)) {
+      aplicarHorarios();
+      return;
+    }
     const f = falta();
     if (f) {
       aviso.textContent = "Primero elegí " + f + " arriba ↑";
@@ -1174,7 +1398,7 @@ function tarjeta(p, catTitulo, numFicha){
     const base = p.tam ? p.tam[tIdx][2] : p.precio;
     const precioFinal = base + extraActual(tIdx);
     const nombre = p.nombre + (partes.length ? " (" + partes.join(", ") + ")" : "");
-    const item = carrito.get(nombre) || {precio: precioFinal, cant: 0};
+    const item = carrito.get(nombre) || {precio: precioFinal, cant: 0, corte: p.corte};
     item.cant++;
     carrito.set(nombre, item);
 
@@ -1192,19 +1416,93 @@ function tarjeta(p, catTitulo, numFicha){
   return card;
 }
 
-/* Acceso rápido a la guía desde la barra de categorías */
+/* Barra de categorías + acceso a la guía */
 const linkGuia = el("a", {href:"#guia", className:"link-guia", textContent:"¿Cómo pedir?"});
 linkGuia.onclick = () => setGuiaPlegada(false);
-$("nav-inner").append(linkGuia);
+const navEstadoCerrado = el("span", {className:"nav-estado-cerrado oculto", textContent:"Entregas hoy 20:00 hs · Pedidos por encargo cerrados"});
+$("nav-inner").append(linkGuia, navEstadoCerrado);
 
 let contadorFicha = 0;
 CATALOGO.forEach(cat => {
-  $("nav-inner").append(el("a", {href:"#"+cat.id, textContent:cat.titulo}));
+  const link = el("a", {href:"#"+cat.id, textContent:cat.titulo});
+  $("nav-inner").append(link);
   const s = el("section", {id:cat.id}, el("h2", {textContent:cat.titulo}));
   if (cat.sub) s.append(el("p", {className:"sub", textContent:cat.sub}));
-  s.append(el("div", {className:"grid"}, ...cat.productos.map(p => tarjeta(p, cat.titulo, ++contadorFicha))));
+  const itemsDOM = cat.productos.map(p => {
+    const card = tarjeta(p, cat.titulo, ++contadorFicha);
+    return {card, corte: p.corte};
+  });
+  s.append(el("div", {className:"grid"}, ...itemsDOM.map(x => x.card)));
   $("catalogo").append(s);
+  seccionesDOM.push({section: s, link, items: itemsDOM});
 });
+
+/* ---------- CONTROL EN VIVO DE CORTES Y DISPONIBILIDAD ---------- */
+const pad2 = n => String(n).padStart(2, "0");
+
+function aplicarHorarios(){
+  const ahora = ahoraMs();
+  const proximoId = ORDEN_CORTES.find(id => ahora < CORTES[id].ts) || null;
+  let visiblesTotales = 0;
+
+  seccionesDOM.forEach(sec => {
+    let visiblesSec = 0;
+    sec.items.forEach(item => {
+      const ok = ahora < CORTES[item.corte].ts;
+      item.card.classList.toggle("oculto", !ok);
+      if (ok) visiblesSec++;
+    });
+    const hayEnSec = visiblesSec > 0;
+    sec.section.classList.toggle("oculto", !hayEnSec);
+    sec.link.classList.toggle("oculto", !hayEnSec);
+    visiblesTotales += visiblesSec;
+  });
+
+  // Limpia del carrito cualquier producto cuyo corte venció mientras la página estaba abierta
+  let vencidosQuitados = 0;
+  for (const [nombre, item] of [...carrito]) {
+    if (ahora >= CORTES[item.corte].ts) {
+      carrito.delete(nombre);
+      vencidosQuitados++;
+    }
+  }
+  if (vencidosQuitados > 0) {
+    pintarPedido();
+    $("error").textContent = "Se quitaron productos cuyo horario de pedido acaba de cerrar.";
+  }
+
+  const todoCerrado = visiblesTotales === 0;
+  $("guia").classList.toggle("oculto", todoCerrado);
+  linkGuia.classList.toggle("oculto", todoCerrado);
+  navEstadoCerrado.classList.toggle("oculto", !todoCerrado);
+  $("sin-tiempo").classList.toggle("oculto", !todoCerrado);
+  $("pedido").classList.toggle("oculto", todoCerrado);
+  $("barra").classList.toggle("oculto", todoCerrado);
+  $("layout").classList.toggle("solo-cierre", todoCerrado);
+  if (todoCerrado) $("pedido").classList.remove("abierto");
+
+  if (proximoId && !todoCerrado) {
+    const c = CORTES[proximoId];
+    if (etapaActual !== proximoId) {
+      etapaActual = proximoId;
+      $("barra-cierre").classList.remove("cerrado");
+      $("cierre-activo").classList.remove("oculto");
+      $("cierre-vencido").classList.add("oculto");
+      $("cierre-titulo").textContent = c.titulo;
+      $("cierre-nota").textContent = c.nota;
+    }
+    const diff = Math.max(0, c.ts - ahora);
+    $("cd-d").textContent = pad2(Math.floor(diff / 86400000));
+    $("cd-h").textContent = pad2(Math.floor((diff % 86400000) / 3600000));
+    $("cd-m").textContent = pad2(Math.floor((diff % 3600000) / 60000));
+    $("cd-s").textContent = pad2(Math.floor((diff % 60000) / 1000));
+  } else if (etapaActual !== "cerrado") {
+    etapaActual = "cerrado";
+    $("barra-cierre").classList.add("cerrado");
+    $("cierre-activo").classList.add("oculto");
+    $("cierre-vencido").classList.remove("oculto");
+  }
+}
 
 let entrega = null; // "retiro" | "envio"
 
@@ -1246,8 +1544,9 @@ function pintarPedido(){
 
 $("form").onsubmit = e => {
   e.preventDefault();
+  aplicarHorarios();
   const nombre = $("nombre").value.trim();
-  const error = !carrito.size ? "Agregá al menos un producto."
+  const error = !carrito.size ? "Agregá al menos un producto disponible."
     : nombre.split(/\s+/).filter(Boolean).length < 2 ? "Escribí tu nombre y apellido."
     : !entrega ? "Elegí si retirás o querés envío a domicilio."
     : "";
@@ -1256,22 +1555,21 @@ $("form").onsubmit = e => {
 
   const envio = calcularEnvio();
   const total = calcularTotal();
+  const sena = Math.ceil(total / 2);
+  const saldo = total - sena;
   const direccion = entrega === "envio" ? $("direccion").value.trim() : "";
-  const tituloMsg = pedidosCerrados
-    ? "*Consulta de stock · Frappu (Año Nuevo)*"
-    : "*Pedido Frappu · Año Nuevo*";
 
   const mensaje = [
-    tituloMsg,
-    ...(pedidosCerrados ? ["_(Consulta sujeta a disponibilidad en stock)_"] : []),
-    "",
+    "*Pedido Frappu · Año Nuevo (entrega 31/12 20:00 hs)*", "",
     ...[...carrito].map(([n,i]) => `• ${i.cant} x ${n}: ${pesos(i.precio * i.cant)}`),
     ...(envio ? [`• Envío a domicilio: ${pesos(envio)}`] : []), "",
     `*Total: ${pesos(total)}*`,
-    `Seña (50%): ${pesos(Math.ceil(total / 2))}`, "",
+    `Seña (50%): ${pesos(sena)}`,
+    `Saldo al entregar: ${pesos(saldo)}`, "",
     `Nombre y Apellido: ${nombre}`,
     `Entrega: ${entrega === "envio" ? "Envío a domicilio" : "Retiro"}`,
-    ...(entrega === "envio" ? [`Dirección: ${direccion || "A confirmar (envío ubicación por WhatsApp)"}`] : [])
+    ...(entrega === "envio" ? [`Dirección: ${direccion || "A confirmar (envío ubicación por WhatsApp)"}`] : []), "",
+    `Te transfiero la seña de ${pesos(sena)} al alias ${ALIAS} y te mando el comprobante por acá.`
   ].join("\n");
 
   const url = "https://api.whatsapp.com/send?phone=" + WHATSAPP + "&text=" + encodeURIComponent(mensaje);
@@ -1322,6 +1620,8 @@ function cargarLogo(){
 }
 
 cargarLogo();
+aplicarHorarios();
+setInterval(aplicarHorarios, 1000);
 actualizarNavFija();
 pintarPedido();
 </script>
